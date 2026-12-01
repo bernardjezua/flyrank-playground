@@ -1,0 +1,52 @@
+/* Styles for the hand-built components. Plain CSS on purpose: nothing here is behaviour. */
+.pg-page { max-width: 64rem; margin: 0 auto; padding: 2rem 1rem; font-family: system-ui, sans-serif; line-height: 1.5; }
+.pg-page h1 { font-size: 1.75rem; font-weight: 700; }
+.pg-page h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
+.pg-page h3, .pg-page h4 { font-weight: 600; margin: 1.25rem 0 0.5rem; }
+.pg-page a { color: #1d4ed8; text-decoration: underline; }
+.pg-columns { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); margin-top: 1rem; }
+.pg-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.pg-end { justify-content: flex-end; margin-top: 1rem; }
+
+/* One focus style for everything hand-built; never remove outlines without a replacement. */
+.pg-btn:focus-visible, .pg-tab:focus-visible, .pg-tabpanel:focus-visible,
+.pg-disclosure-button:focus-visible, .pg-field input:focus-visible {
+  outline: 3px solid #1d4ed8; outline-offset: 2px;
+}
+.pg-btn { padding: 0.4rem 0.9rem; border: 1px solid #6b7280; border-radius: 0.375rem; background: #fff; cursor: pointer; }
+.pg-btn:hover { background: #f3f4f6; }
+.pg-primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.pg-primary:hover { background: #1e40af; }
+.pg-danger { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+.pg-danger:hover { background: #991b1b; }
+.pg-field { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 1rem; font-weight: 500; }
+.pg-field input { padding: 0.4rem 0.6rem; border: 1px solid #6b7280; border-radius: 0.375rem; }
+
+/* Modal */
+.pg-backdrop { position: fixed; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / 0.5); z-index: 100; padding: 1rem; }
+.pg-modal { background: #fff; color: #111; border-radius: 0.5rem; padding: 1.5rem; width: min(28rem, 100%); max-height: 100%; overflow: auto; box-shadow: 0 10px 40px rgb(0 0 0 / 0.3); }
+.pg-modal:focus { outline: none; }
+.pg-modal-title { font-size: 1.25rem; font-weight: 600; }
+.pg-modal-desc { margin-top: 0.25rem; color: #4b5563; }
+
+/* Tabs */
+.pg-tabs[data-orientation="vertical"] { display: flex; gap: 1rem; }
+.pg-tablist { display: flex; border-bottom: 1px solid #d1d5db; }
+.pg-tabs[data-orientation="vertical"] .pg-tablist { flex-direction: column; border-bottom: 0; border-right: 1px solid #d1d5db; }
+.pg-tab { padding: 0.5rem 1rem; border: 0; background: none; cursor: pointer; border-bottom: 3px solid transparent; color: #374151; }
+.pg-tabs[data-orientation="vertical"] .pg-tab { border-bottom: 0; border-right: 3px solid transparent; text-align: left; }
+.pg-tab[aria-selected="true"] { border-color: #1d4ed8; color: #111; font-weight: 600; }
+.pg-tab:disabled { color: #9ca3af; cursor: not-allowed; }
+.pg-tabpanel { padding: 1rem 0.5rem; }
+.pg-tabpanel[hidden] { display: none; }
+
+/* Disclosure */
+.pg-disclosure { border: 1px solid #d1d5db; border-radius: 0.375rem; margin-bottom: 0.5rem; }
+.pg-disclosure-heading { margin: 0 !important; font-size: 1rem; }
+.pg-disclosure-button { display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 0.6rem 0.9rem; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; font-weight: 600; }
+.pg-chevron { display: inline-block; transition: transform 0.15s; }
+.pg-chevron[data-open="true"] { transform: rotate(90deg); }
+.pg-disclosure-panel { padding: 0.25rem 0.9rem 0.9rem; }
+.pg-disclosure-panel[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .pg-chevron { transition: none; } }
